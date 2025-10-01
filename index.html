@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adam S. — Portfolio</title>
+  <meta name="description" content="Personal portfolio: About me and Data Science skills." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1000px;
+      --gap:1.25rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    /* Ensure the page background always fills the document */
+    html, body { height:100%; }
+    body{
+      min-height:100%;
+      margin:0;
+      background:transparent; /* background rendered by pseudo-element below */
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:2rem 1rem;
+      display:flex;
+      justify-content:center;
+      position:relative;
+    }
+
+    /* Full-page fixed background so gradient covers the entire page regardless of content height */
+    body::before{
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg,#071029 0%, #071b2b 60%);
+      background-attachment: fixed;
+      background-size: cover;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:var(--gap);
+      margin-bottom:2rem;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      text-decoration:none;
+      color:inherit;
+    }
+    .brand .logo{
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#60a5fa);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:#07303b;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    }
+    nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:.5rem .75rem;
+      border-radius:6px;
+      font-weight:600;
+    }
+    nav a:hover, nav a:focus{
+      color:var(--accent);
+      outline:none;
+      background:var(--glass);
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:2.25rem;
+      border-radius:12px;
+      margin-bottom:1.75rem;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1rem;
+      align-items:center;
+    }
+    .hero h1{
+      margin:0 0 .25rem 0;
+      font-size:clamp(1.6rem, 3.2vw, 2.4rem);
+      letter-spacing:-0.02em;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    /* Sections */
+    section{
+      background:rgba(255,255,255,0.02);
+      padding:1.25rem;
+      border-radius:10px;
+      margin-bottom:1rem;
+    }
+    section h2{
+      margin:0 0 .75rem 0;
+      font-size:1.125rem;
+      color:#e6f7ef;
+      display:flex;
+      gap:.5rem;
+      align-items:center;
+    }
+    .about{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:1rem;
+      align-items:start;
+    }
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#334155,#0ea5a9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#072026;
+      font-weight:700;
+      font-size:1.25rem;
+    }
+    .about p{margin:0;color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:1rem;
+    }
+    .skill{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:.75rem;
+      border-radius:8px;
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+    }
+    .skill .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:600;
+      color:#e6eef8;
+      font-size:.95rem;
+    }
+    .progress{
+      height:10px;
+      background:rgba(255,255,255,0.04);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .progress > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent),#60a5fa);
+      border-radius:999px;
+      transition:width .6s ease;
+    }
+    .skill-list{
+      display:flex;
+      gap:.5rem;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .pill{
+      background: rgba(255,255,255,0.02);
+      padding:.25rem .5rem;
+      border-radius:999px;
+      font-weight:600;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      margin-top:1.25rem;
+      font-size:.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width:640px){
+      .about{grid-template-columns:1fr}
+      nav ul{gap:.5rem}
+      header{flex-direction:column;align-items:flex-start;gap:.75rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="logo">AS</span>
+        <div>
+          <div style="font-weight:700">Adam S.</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:2px">Data Scientist</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div>
+  <h1 id="hero-heading">Welcome — I'm Adam S.</h1>
+        <p>I'm a data scientist focused on extracting insights from data and building reliable, production-ready ML solutions.</p>
+      </div>
+    </section>
+
+    <section id="resume" aria-labelledby="resume-heading">
+      <h2 id="resume-heading">Resume</h2>
+
+      <div class="resume">
+        <h3>Objective</h3>
+        <p>Customer support professional with 5+ years of experience in fast-paced environments, currently pursuing a Data Science certification. Strong analytical mindset, problem-solving skills, and hands-on experience with Python, SQL, and data visualization tools. Seeking an entry-level data analyst or junior data scientist role to apply newly acquired data skills in a real-world setting.</p>
+
+        <h3>Education</h3>
+        <div>
+          <strong>Professional Certificate in Data Science</strong>
+          <div>Coursera – IBM Data Science Professional Certificate, Expected Completion: December 2025</div>
+          <div style="color:var(--muted);margin-top:.25rem">Key Topics: Python, SQL, Machine Learning, Data Visualization, Data Analysis, Jupyter Notebooks</div>
+          <div style="color:var(--muted);margin-top:.25rem">Capstone Project: Predicting housing prices using regression models and feature engineering</div>
+        </div>
+
+        <div style="margin-top:.75rem">
+          <strong>Bachelor of Arts in Communications</strong>
+          <div>University of Illinois at Chicago, Chicago, IL – Graduated: 2017</div>
+          <div style="color:var(--muted);margin-top:.25rem">Minor: Business Administration</div>
+          <div style="color:var(--muted);margin-top:.25rem">Relevant Coursework: Statistics, Public Speaking, Organizational Behavior</div>
+        </div>
+
+        <h3 style="margin-top:.9rem">Professional Experience</h3>
+        <div>
+          <strong>Customer Support Specialist</strong>
+          <div>BrightLink Technologies, Chicago, IL — July 2018 – Present</div>
+          <ul>
+            <li>Managed over 60 customer inquiries daily via phone, email, and live chat</li>
+            <li>Analyzed customer feedback to identify product issues and trends</li>
+            <li>Created weekly Excel reports for internal teams to track ticket volume and response times</li>
+            <li>Trained 5 new team members and implemented a new FAQ system, reducing repeat tickets by 18%</li>
+            <li>Used basic SQL to query internal database for ticket tracking and resolution metrics</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:.5rem">
+          <strong>Retail Sales Associate</strong>
+          <div>BestBuy, Chicago, IL — June 2015 – June 2018</div>
+          <ul>
+            <li>Provided product recommendations based on customer needs</li>
+            <li>Tracked inventory data and flagged discrepancies using Excel</li>
+            <li>Consistently exceeded monthly sales targets by 15–20%</li>
+          </ul>
+        </div>
+
+        <h3 style="margin-top:.9rem">Data Science Projects</h3>
+        <div>
+          <strong>Customer Churn Prediction Model</strong>
+          <div>Built a logistic regression model using Python (pandas, scikit-learn). Performed data cleaning, EDA, and model evaluation using precision, recall, and ROC-AUC. Achieved 82% accuracy in predicting customer churn from a telecom dataset.</div>
+        </div>
+
+        <div style="margin-top:.5rem">
+          <strong>Sales Dashboard for E-Commerce Store</strong>
+          <div>Developed an interactive dashboard using Tableau to visualize monthly revenue, product category performance, and customer segments. Integrated data from multiple CSV sources and performed preprocessing using Excel and Python.</div>
+        </div>
+
+        <h3 style="margin-top:.9rem">Skills</h3>
+        <ul>
+          <li><strong>Programming:</strong> Python (pandas, NumPy, scikit-learn), SQL</li>
+          <li><strong>Data Visualization:</strong> Tableau, Matplotlib, Seaborn, Excel (Pivot Tables, Charts)</li>
+          <li><strong>Tools:</strong> Jupyter Notebooks, GitHub, Google Sheets</li>
+          <li><strong>Other:</strong> Customer Analytics, Problem Solving, Communication, Time Management</li>
+        </ul>
+
+        <h3 style="margin-top:.9rem">Certifications</h3>
+        <ul>
+          <li>IBM Data Science Professional Certificate – Coursera, In Progress</li>
+          <li>SQL for Data Analysis – DataCamp, Completed August 2025</li>
+          <li>Excel to MySQL: Data Analysis for Business – Coursera, Completed May 2025</li>
+        </ul>
+
+        <h3 style="margin-top:.9rem">Additional Information</h3>
+        <ul>
+          <li>Volunteered as a data assistant for a local non-profit, cleaning donation data and creating reports</li>
+          <li>Open to freelance and internship opportunities in data analytics or junior data science roles</li>
+          <li>Passionate about using data to improve customer experience and business outcomes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <div class="about">
+  <div class="avatar" aria-hidden="true">AS</div>
+        <div>
+          <p>Hello! I'm a data scientist with experience in statistical modeling, machine learning, and data visualization. I enjoy turning messy datasets into actionable insights and building reproducible analysis pipelines. I have worked on projects in [industry/domain], tackling problems like forecasting, classification, and exploratory analysis.</p>
+          <p style="margin-top:.6rem;color:var(--muted)">Interests: time series, NLP, deep learning, explainability, and MLOps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills — Data Science</h2>
+
+      <div class="skills-grid">
+        <!-- Core Languages / Tools -->
+        <div class="skill" aria-labelledby="skill-lang">
+          <div class="meta"><span id="skill-lang">Languages & Tools</span><span style="color:var(--muted)">Proficiency</span></div>
+          <div class="skill-list">
+            <span class="pill">Python</span>
+            <span class="pill">R</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Git</span>
+            <span class="pill">Docker</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i style="width:90%"></i></div>
+        </div>
+
+        <!-- Libraries -->
+        <div class="skill" aria-labelledby="skill-libs">
+          <div class="meta"><span id="skill-libs">Libraries & Frameworks</span><span style="color:var(--muted)">Experience</span></div>
+          <div class="skill-list">
+            <span class="pill">pandas</span>
+            <span class="pill">numpy</span>
+            <span class="pill">scikit-learn</span>
+            <span class="pill">statsmodels</span>
+            <span class="pill">matplotlib</span>
+            <span class="pill">seaborn</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i style="width:85%"></i></div>
+        </div>
+
+        <!-- ML & DL -->
+        <div class="skill" aria-labelledby="skill-ml">
+          <div class="meta"><span id="skill-ml">Machine Learning & Deep Learning</span><span style="color:var(--muted)">Comfort</span></div>
+          <div class="skill-list">
+            <span class="pill">scikit-learn</span>
+            <span class="pill">XGBoost</span>
+            <span class="pill">TensorFlow</span>
+            <span class="pill">PyTorch</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i style="width:75%"></i></div>
+        </div>
+
+        <!-- Statistics & Viz -->
+        <div class="skill" aria-labelledby="skill-stats">
+          <div class="meta"><span id="skill-stats">Stats & Visualization</span><span style="color:var(--muted)">Level</span></div>
+          <div class="skill-list">
+            <span class="pill">Hypothesis testing</span>
+            <span class="pill">Bayesian methods</span>
+            <span class="pill">Data viz</span>
+            <span class="pill">Plotly</span>
+            <span class="pill">Tableau</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i style="width:80%"></i></div>
+        </div>
+
+        <!-- MLOps / Prod -->
+        <div class="skill" aria-labelledby="skill-ops">
+          <div class="meta"><span id="skill-ops">MLOps & Production</span><span style="color:var(--muted)">Familiar</span></div>
+          <div class="skill-list">
+            <span class="pill">Model deployment</span>
+            <span class="pill">CI/CD</span>
+            <span class="pill">Airflow</span>
+            <span class="pill">AWS/GCP</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i style="width:60%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p style="color:var(--muted)">Want to collaborate or see project examples? Add your email, LinkedIn, or a link to your resume here.</p>
+    </section>
+
+    <footer>
+  <small>© <span id="year"></span> Adam S. — Built with HTML & CSS</small>
+    </footer>
+  </div>
+
+  <script>
+    // Small helpful script: update year and enable smooth behavior for anchor links
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if ('scrollBehavior' in document.documentElement.style) {
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+            history.replaceState(null,'', '#'+id);
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
