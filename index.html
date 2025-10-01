@@ -169,25 +169,41 @@
     }
     .skill .meta{
       display:flex;
-      justify-content:space-between;
+      justify-content:flex-start;
       align-items:center;
       font-weight:600;
       color:#e6eef8;
       font-size:.95rem;
     }
+
+    /* Label that appears above the progress bar */
+    /* Percent label removed; progress bars show percentages to the right */
     .progress{
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+    }
+    .progress .bar{
+      flex:1;
       height:10px;
       background:rgba(255,255,255,0.04);
       border-radius:999px;
       overflow:hidden;
     }
-    .progress > i{
+    .progress .bar > i{
       display:block;
       height:100%;
       width:0%;
       background:linear-gradient(90deg,var(--accent),#60a5fa);
       border-radius:999px;
       transition:width .6s ease;
+    }
+    .progress .percent{
+      min-width:44px;
+      text-align:right;
+      color:var(--muted);
+      font-weight:700;
+      font-size:.9rem;
     }
     .skill-list{
       display:flex;
@@ -346,7 +362,7 @@
       <div class="skills-grid">
         <!-- Core Languages / Tools -->
         <div class="skill" aria-labelledby="skill-lang">
-          <div class="meta"><span id="skill-lang">Languages & Tools</span><span style="color:var(--muted)">Proficiency</span></div>
+          <div class="meta"><span id="skill-lang">Languages & Tools</span></div>
           <div class="skill-list">
             <span class="pill">Python</span>
             <span class="pill">R</span>
@@ -354,12 +370,12 @@
             <span class="pill">Git</span>
             <span class="pill">Docker</span>
           </div>
-          <div class="progress" aria-hidden="true"><i style="width:90%"></i></div>
+          <div class="progress" aria-hidden="true"><div class="bar"><i style="width:90%"></i></div><div class="percent">90%</div></div>
         </div>
 
         <!-- Libraries -->
         <div class="skill" aria-labelledby="skill-libs">
-          <div class="meta"><span id="skill-libs">Libraries & Frameworks</span><span style="color:var(--muted)">Experience</span></div>
+          <div class="meta"><span id="skill-libs">Libraries & Frameworks</span></div>
           <div class="skill-list">
             <span class="pill">pandas</span>
             <span class="pill">numpy</span>
@@ -368,24 +384,24 @@
             <span class="pill">matplotlib</span>
             <span class="pill">seaborn</span>
           </div>
-          <div class="progress" aria-hidden="true"><i style="width:85%"></i></div>
+          <div class="progress" aria-hidden="true"><div class="bar"><i style="width:85%"></i></div><div class="percent">85%</div></div>
         </div>
 
         <!-- ML & DL -->
         <div class="skill" aria-labelledby="skill-ml">
-          <div class="meta"><span id="skill-ml">Machine Learning & Deep Learning</span><span style="color:var(--muted)">Comfort</span></div>
+          <div class="meta"><span id="skill-ml">Machine Learning & Deep Learning</span></div>
           <div class="skill-list">
             <span class="pill">scikit-learn</span>
             <span class="pill">XGBoost</span>
             <span class="pill">TensorFlow</span>
             <span class="pill">PyTorch</span>
           </div>
-          <div class="progress" aria-hidden="true"><i style="width:75%"></i></div>
+          <div class="progress" aria-hidden="true"><div class="bar"><i style="width:75%"></i></div><div class="percent">75%</div></div>
         </div>
 
         <!-- Statistics & Viz -->
         <div class="skill" aria-labelledby="skill-stats">
-          <div class="meta"><span id="skill-stats">Stats & Visualization</span><span style="color:var(--muted)">Level</span></div>
+          <div class="meta"><span id="skill-stats">Stats & Visualization</span></div>
           <div class="skill-list">
             <span class="pill">Hypothesis testing</span>
             <span class="pill">Bayesian methods</span>
@@ -393,19 +409,19 @@
             <span class="pill">Plotly</span>
             <span class="pill">Tableau</span>
           </div>
-          <div class="progress" aria-hidden="true"><i style="width:80%"></i></div>
+          <div class="progress" aria-hidden="true"><div class="bar"><i style="width:80%"></i></div><div class="percent">80%</div></div>
         </div>
 
         <!-- MLOps / Prod -->
         <div class="skill" aria-labelledby="skill-ops">
-          <div class="meta"><span id="skill-ops">MLOps & Production</span><span style="color:var(--muted)">Familiar</span></div>
+          <div class="meta"><span id="skill-ops">MLOps & Production</span></div>
           <div class="skill-list">
             <span class="pill">Model deployment</span>
             <span class="pill">CI/CD</span>
             <span class="pill">Airflow</span>
             <span class="pill">AWS/GCP</span>
           </div>
-          <div class="progress" aria-hidden="true"><i style="width:60%"></i></div>
+          <div class="progress" aria-hidden="true"><div class="bar"><i style="width:60%"></i></div><div class="percent">60%</div></div>
         </div>
       </div>
     </section>
